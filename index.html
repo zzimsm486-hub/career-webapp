@@ -1047,7 +1047,7 @@ function showToast(msg, type='ok') {
 // ══════════════════════════════════════
 async function sendToSheets(tab) {
   // URL을 localStorage → sheets-url 인풋 순서로 통합 관리
-  let savedUrl = localStorage.getItem('sheets_url') || '';
+let savedUrl = localStorage.getItem('sheets_url') || 'https://script.google.com/macros/s/AKfycbzGvZ1X5ucC6yuTBU0qq0Uoi9tJVz2PMg7bHbpV-DadhN9gX73i_Cfzz0rWc-fs1r-J/exec';
   const inputEl = document.getElementById('sheets-url');
   // 인풋에 값이 있으면 그것을 우선 (사용자가 직접 입력한 경우)
   if (inputEl && inputEl.value.trim()) savedUrl = inputEl.value.trim();
