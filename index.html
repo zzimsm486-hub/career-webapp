@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공공기관 취업전략 실습 | 14주차 · 한경대학교</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   CSS 변수 & 리셋
+══════════════════════════════════════ */
+:root {
+  --navy:    #1B3A6B;
+  --navy-d:  #0F2347;
+  --navy-l:  #D0DCF0;
+  --orange:  #E8722A;
+  --orange-l:#FFF2EA;
+  --teal:    #2A9D8F;
+  --teal-l:  #E6F7F5;
+  --gold:    #F4A261;
+  --red:     #DC2626;
+  --red-l:   #FEE2E2;
+  --green:   #059669;
+  --green-l: #DCFCE7;
+  --purple:  #6B46C1;
+  --purple-l:#F3F0FE;
+  --blue:    #1D6FA5;
+  --gray1:   #F1F4F8;
+  --gray2:   #64748B;
+  --gray3:   #334155;
+  --white:   #FFFFFF;
+  --offwh:   #F8F9FA;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--offwh);color:var(--gray3);min-height:100vh}
+input,select,textarea,button{font-family:inherit}
+
+/* ══════════════════════════════════════
+   헤더
+══════════════════════════════════════ */
+.app-header{background:var(--navy-d);position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.35)}
+.header-stripe{height:4px;background:linear-gradient(90deg,var(--orange),var(--teal))}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:12px 20px}
+.header-title{font-size:16px;font-weight:700;color:var(--white)}
+.header-sub{font-size:11px;color:var(--navy-l);margin-top:2px}
+.header-badge{background:var(--teal);color:var(--white);font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;white-space:nowrap}
+
+/* ══════════════════════════════════════
+   탭 네비게이션
+══════════════════════════════════════ */
+.tab-nav{background:var(--navy);display:flex;overflow-x:auto;scrollbar-width:none;border-bottom:3px solid var(--orange)}
+.tab-nav::-webkit-scrollbar{display:none}
+.tab-btn{flex:1;min-width:120px;padding:14px 8px;border:none;background:transparent;color:rgba(255,255,255,.55);font-size:12px;font-weight:700;cursor:pointer;transition:.2s;white-space:nowrap;letter-spacing:-.2px}
+.tab-btn.active{color:var(--white);border-bottom:3px solid var(--orange);margin-bottom:-3px;background:rgba(255,255,255,.06)}
+.tab-btn:hover:not(.active){color:rgba(255,255,255,.85)}
+
+/* ══════════════════════════════════════
+   메인 컨테이너
+══════════════════════════════════════ */
+.main{max-width:780px;margin:0 auto;padding:24px 16px 80px}
+.tab-panel{display:none}.tab-panel.active{display:block}
+
+/* 섹션 카드 */
+.card{background:var(--white);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card-title{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.card-desc{font-size:12.5px;color:var(--gray2);margin-bottom:16px;line-height:1.6}
+
+/* ══════════════════════════════════════
+   TAB 1 — 기관 유형 진단
+══════════════════════════════════════ */
+.q-item{background:var(--gray1);border-radius:10px;padding:14px 16px;margin-bottom:10px;transition:.2s}
+.q-item.answered{background:var(--navy-l)}
+.q-num{font-size:11px;font-weight:700;color:var(--orange);margin-bottom:6px}
+.q-text{font-size:13.5px;font-weight:500;color:var(--gray3);margin-bottom:10px;line-height:1.5}
+.q-options{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.q-opt{padding:7px 4px;border:2px solid #E2E8F0;border-radius:8px;background:var(--white);font-size:11px;font-weight:600;color:var(--gray3);cursor:pointer;text-align:center;transition:.15s;line-height:1.3}
+.q-opt:hover{border-color:var(--navy);color:var(--navy)}
+.q-opt.sel{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.diag-result{display:none;border-radius:14px;overflow:hidden;margin-top:4px}
+.diag-result.show{display:block}
+.diag-header{padding:20px;background:var(--navy-d)}
+.diag-type{font-size:22px;font-weight:900;color:var(--white);margin-bottom:4px}
+.diag-eng{font-size:12px;color:var(--navy-l);margin-bottom:12px}
+.diag-score-bar{height:6px;background:rgba(255,255,255,.2);border-radius:3px}
+.diag-score-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--orange),var(--gold));transition:width 1s ease}
+.diag-body{padding:18px;background:var(--navy);color:rgba(255,255,255,.85);font-size:13px;line-height:1.8}
+.diag-tag{display:inline-block;background:var(--orange);color:var(--white);font-size:10px;font-weight:700;padding:2px 8px;border-radius:4px;margin-right:4px;margin-bottom:4px}
+.diag-next{padding:14px 18px;background:#182D55;font-size:12.5px;color:#A8C5F0;line-height:1.7}
+
+/* ══════════════════════════════════════
+   TAB 2 — NCS 역량 레이더
+══════════════════════════════════════ */
+.ncs-sliders{display:grid;gap:10px}
+.ncs-row{display:grid;grid-template-columns:120px 1fr 36px;align-items:center;gap:10px}
+.ncs-label{font-size:12px;font-weight:600;color:var(--gray3)}
+.ncs-slider{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;background:#E2E8F0;outline:none;cursor:pointer}
+.ncs-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--navy);cursor:pointer}
+.ncs-val{font-size:12px;font-weight:700;color:var(--navy);text-align:right;font-family:'JetBrains Mono',monospace}
+#radarCanvas{display:block;margin:0 auto;background:var(--gray1);border-radius:12px}
+.radar-card{display:none;margin-top:4px}
+.radar-card.show{display:block}
+.ncs-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.ncs-leg-item{font-size:11px;display:flex;align-items:center;gap:4px}
+.ncs-leg-dot{width:8px;height:8px;border-radius:50%;background:var(--navy)}
+
+/* ══════════════════════════════════════
+   TAB 3 — STAR 자소서
+══════════════════════════════════════ */
+.job-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:16px}
+.job-btn{padding:10px 12px;border:2px solid #E2E8F0;border-radius:10px;background:var(--white);font-size:12px;font-weight:600;color:var(--gray3);cursor:pointer;text-align:left;transition:.15s;line-height:1.4}
+.job-btn:hover{border-color:var(--orange);color:var(--orange)}
+.job-btn.active{background:var(--orange);border-color:var(--orange);color:var(--white)}
+.star-form{background:var(--gray1);border-radius:12px;padding:16px;display:none}
+.star-form.show{display:block}
+.star-section{margin-bottom:14px}
+.star-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:6px}
+.star-badge{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:var(--white);flex-shrink:0}
+.star-textarea{width:100%;padding:10px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:12.5px;resize:vertical;min-height:60px;transition:.15s;background:var(--white);font-family:inherit;line-height:1.6;color:var(--gray3)}
+.star-textarea:focus{outline:none;border-color:var(--orange)}
+.star-placeholder{font-size:11px;color:var(--gray2);margin-top:4px;line-height:1.5}
+.star-output{display:none;margin-top:14px;background:var(--white);border-radius:12px;padding:16px;border-left:4px solid var(--orange)}
+.star-output-title{font-size:12px;font-weight:700;color:var(--orange);margin-bottom:10px;letter-spacing:.5px}
+#star-text{font-size:13px;color:var(--gray3);line-height:1.9;white-space:pre-wrap}
+.keyword-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.keyword-chip{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700;background:var(--navy-l);color:var(--navy)}
+
+/* ══════════════════════════════════════
+   TAB 4 — 합격 로드맵
+══════════════════════════════════════ */
+.roadmap-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.form-group label{display:block;font-size:11px;font-weight:700;color:var(--gray2);margin-bottom:5px}
+.form-select,.form-input{width:100%;padding:9px 12px;border:1.5px solid #E2E8F0;border-radius:8px;font-size:13px;background:var(--white);color:var(--gray3);font-family:inherit}
+.form-select:focus,.form-input:focus{outline:none;border-color:var(--navy)}
+.roadmap-result{display:none;margin-top:4px}
+.roadmap-result.show{display:block}
+.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:14px;margin-bottom:14px;position:relative}
+.timeline-left{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:4px}
+.timeline-dot{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:var(--white);flex-shrink:0;box-shadow:0 0 0 3px var(--white),0 0 0 5px var(--gray1)}
+.timeline-dday{font-size:10px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--gray2);text-align:center;line-height:1.3}
+.timeline-connector{width:2px;flex:1;background:var(--gray1);min-height:20px}
+.timeline-content{background:var(--white);border-radius:12px;padding:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.timeline-phase{font-size:11px;font-weight:700;margin-bottom:6px;padding:2px 10px;border-radius:4px;display:inline-block}
+.timeline-tasks{list-style:none;display:flex;flex-direction:column;gap:5px}
+.timeline-task{font-size:12px;color:var(--gray3);padding-left:14px;position:relative;line-height:1.5}
+.timeline-task::before{content:'▸';position:absolute;left:0;color:var(--orange)}
+
+/* ══════════════════════════════════════
+   공통 버튼 & UI
+══════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit;letter-spacing:-.2px}
+.btn-navy{background:var(--navy);color:var(--white)}
+.btn-navy:hover{background:var(--navy-d);transform:translateY(-1px)}
+.btn-orange{background:var(--orange);color:var(--white)}
+.btn-orange:hover{background:#D4641E;transform:translateY(-1px)}
+.btn-teal{background:var(--teal);color:var(--white)}
+.btn-teal:hover{background:#228A7D;transform:translateY(-1px)}
+.btn-green{background:var(--green);color:var(--white)}
+.btn-green:hover{background:#047857;transform:translateY(-1px)}
+.btn-gray{background:var(--gray1);color:var(--gray3)}
+.btn-gray:hover{background:#E2E8F0}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn-full{width:100%;justify-content:center}
+
+/* 진행 표시 */
+.progress-info{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.progress-bar{height:5px;background:var(--gray1);border-radius:3px;overflow:hidden;margin-bottom:16px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--orange),var(--gold));border-radius:3px;transition:width .4s ease}
+
+/* 구글 시트 연동 */
+.sheets-section{background:linear-gradient(135deg,#1A4A2E,#0F5C2E);border-radius:14px;padding:20px;margin-top:18px;position:relative;overflow:hidden}
+.sheets-section::before{content:'';position:absolute;right:-20px;top:-20px;width:100px;height:100px;background:rgba(255,255,255,.04);border-radius:50%}
+.sheets-title{font-size:14px;font-weight:700;color:#fff;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.sheets-desc{font-size:12px;color:rgba(255,255,255,.7);margin-bottom:14px;line-height:1.6}
+.sheets-input{width:100%;padding:10px 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:var(--white);font-size:13px;font-family:inherit;margin-bottom:10px}
+.sheets-input::placeholder{color:rgba(255,255,255,.45)}
+.sheets-input:focus{outline:none;border-color:rgba(255,255,255,.5)}
+.sheets-status{font-size:12px;margin-top:8px;padding:8px 12px;border-radius:6px;display:none}
+.sheets-status.ok{background:rgba(5,150,105,.25);color:#6EE7B7;display:block}
+.sheets-status.err{background:rgba(220,38,38,.2);color:#FCA5A5;display:block}
+.sheets-status.loading{background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);display:block}
+
+/* PDF 버튼 */
+.pdf-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;margin-top:12px;border:none;border-radius:10px;font-size:13.5px;font-weight:700;cursor:pointer;transition:.2s;font-family:inherit}
+.pdf-navy{background:var(--navy-d);color:var(--white)}
+.pdf-navy:hover{background:#08192F}
+.pdf-teal{background:#1a7066;color:var(--white)}
+.pdf-teal:hover{background:#115950}
+.pdf-orange{background:#b85520;color:var(--white)}
+.pdf-orange:hover{background:#943f16}
+.pdf-purple{background:#4f35a0;color:var(--white)}
+.pdf-purple:hover{background:#3d287e}
+
+/* 오버레이 */
+#overlay{display:none;position:fixed;inset:0;background:rgba(15,35,71,.75);z-index:9999;align-items:center;justify-content:center;flex-direction:column}
+#overlay.show{display:flex}
+.overlay-box{background:var(--white);border-radius:16px;padding:32px 40px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.spinner{width:42px;height:42px;border:4px solid var(--gray1);border-top-color:var(--navy);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.overlay-msg{font-size:14px;font-weight:700;color:var(--navy);margin-bottom:4px}
+.overlay-sub{font-size:12px;color:var(--gray2)}
+
+/* 팁박스 */
+.tip{background:var(--navy);border-radius:10px;padding:14px 18px;display:flex;gap:10px;margin-top:14px}
+.tip-icon{font-size:18px;flex-shrink:0}
+.tip-body{font-size:12px;color:#A8C5F0;line-height:1.65}
+.tip-body strong{color:var(--gold)}
+
+/* 알림 배너 */
+.notice{padding:12px 16px;border-radius:10px;font-size:12.5px;font-weight:500;margin-bottom:14px;display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.notice-info{background:var(--navy-l);color:var(--navy)}
+.notice-success{background:var(--green-l);color:#065F46}
+.notice-warn{background:#FEF3C7;color:#92400E}
+
+/* 반응형 */
+@media(max-width:600px){
+  .q-options{grid-template-columns:repeat(2,1fr)}
+  .job-grid{grid-template-columns:1fr}
+  .roadmap-form{grid-template-columns:1fr}
+  .ncs-row{grid-template-columns:100px 1fr 32px}
+  .ncs-label{font-size:11px}
+  .main{padding:16px 12px 60px}
+  .btn-row{flex-direction:column}
+  .btn-row .btn{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- 헤더 -->
+<div class="app-header">
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <div>
+      <div class="header-title">🏛️ 공공기관 취업전략 실습</div>
+      <div class="header-sub">한경대학교 · 진로선택과 취업준비 · 14주차</div>
+    </div>
+    <span class="header-badge">2026</span>
+  </div>
+</div>
+
+<!-- 탭 네비게이션 -->
+<div class="tab-nav">
+  <button class="tab-btn active" onclick="switchTab(0)">① 기관 유형 진단</button>
+  <button class="tab-btn" onclick="switchTab(1)">② NCS 역량 분석</button>
+  <button class="tab-btn" onclick="switchTab(2)">③ STAR 자소서</button>
+  <button class="tab-btn" onclick="switchTab(3)">④ 합격 로드맵</button>
+</div>
+
+<!-- PDF 오버레이 -->
+<div id="overlay">
+  <div class="overlay-box">
+    <div class="spinner"></div>
+    <div class="overlay-msg" id="overlay-msg">처리 중...</div>
+    <div class="overlay-sub">잠시만 기다려주세요</div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════
+  TAB 1 — 기관 유형 진단
+══════════════════════════════════════ -->
+<div class="tab-panel active" id="tab0">
+  <div class="card">
+    <div class="card-title">🎯 나에게 맞는 공공기관 유형은?</div>
+    <div class="card-desc">10개 질문에 답하면 공기업 · 준정부기관 · 기타공공기관 중 어디가 맞는지 분석합니다.</div>
+    <div class="progress-info">
+      <span style="font-size:12px;color:var(--gray2)" id="q-progress">0 / 10 완료</span>
+      <span style="font-size:12px;font-weight:700;color:var(--orange)" id="q-pct">0%</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="q-bar" style="width:0%"></div></div>
+    <div id="q-list"></div>
+    <button class="btn btn-navy btn-full" onclick="diagnose()" id="diagnose-btn" style="margin-top:14px">결과 분석하기 →</button>
+  </div>
+
+  <div class="diag-result" id="diag-result">
+    <div class="diag-header">
+      <div class="diag-type" id="res-type"></div>
+      <div class="diag-eng" id="res-eng"></div>
+      <div class="diag-score-bar"><div class="diag-score-fill" id="res-bar" style="width:0%"></div></div>
+    </div>
+    <div class="diag-body">
+      <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px">📌 대표 기관</div>
+      <div id="res-orgs" style="margin-bottom:12px;line-height:2"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px">💡 나의 직무 성향</div>
+      <div id="res-trait" style="margin-bottom:12px"></div>
+      <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:8px">⚡ 추천 채용 전략</div>
+      <div id="res-strategy"></div>
+    </div>
+    <div class="diag-next" id="res-next"></div>
+    <div class="btn-row" style="padding:14px 18px;background:#182D55">
+      <button class="pdf-btn pdf-navy" onclick="downloadPdf('diag-result','공공기관_유형진단_결과')" style="margin-top:0;flex:1">📄 PDF 저장</button>
+      <button class="btn btn-green" onclick="sendToSheets('diag')" style="flex:1">📊 구글 시트로 전송</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  TAB 2 — NCS 역량 레이더
+══════════════════════════════════════ -->
+<div class="tab-panel" id="tab1">
+  <div class="card">
+    <div class="card-title">📊 NCS 직업기초능력 자가 진단</div>
+    <div class="card-desc">10개 영역을 1~5점으로 평가하세요. 레이더 차트로 강점·약점이 시각화됩니다.</div>
+    <div class="ncs-sliders" id="ncs-sliders"></div>
+    <div class="btn-row">
+      <button class="btn btn-teal" onclick="drawRadar()">레이더 차트 생성</button>
+      <button class="btn btn-gray" onclick="resetNcs()">초기화</button>
+    </div>
+  </div>
+
+  <div class="radar-card" id="radar-card">
+    <div class="card">
+      <div class="card-title">나의 NCS 역량 프로필</div>
+      <canvas id="radarCanvas" width="340" height="340"></canvas>
+      <div id="ncs-analysis" style="margin-top:16px"></div>
+      <div class="tip">
+        <span class="tip-icon">🎯</span>
+        <div class="tip-body">
+          <strong>집중 전략:</strong> 의사소통·수리·문제해결 3개 영역이 NCS 필기의 약 65%를 차지합니다.
+          취약 영역 중 이 3개가 포함된다면 최우선 학습 타겟으로 설정하세요.
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="pdf-btn pdf-teal" onclick="downloadPdf('radar-card','NCS_역량진단_레이더차트')" style="margin-top:0;flex:1">📄 PDF 저장</button>
+        <button class="btn btn-green" onclick="sendToSheets('ncs')" style="flex:1">📊 구글 시트로 전송</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  TAB 3 — STAR 자소서
+══════════════════════════════════════ -->
+<div class="tab-panel" id="tab2">
+  <div class="card">
+    <div class="card-title">✏️ 직무 키워드 & STAR 자소서 초안</div>
+    <div class="card-desc">관심 직무를 선택하면 NCS 직무기술서 기반 핵심 키워드와 STAR 작성 가이드가 제공됩니다.</div>
+    <div class="job-grid" id="job-grid"></div>
+    <div class="star-form" id="star-form">
+      <div style="margin-bottom:14px">
+        <div style="font-size:12px;font-weight:700;color:var(--navy);margin-bottom:6px">📌 NCS 직무 키워드 (자소서에 그대로 사용하세요)</div>
+        <div class="keyword-chips" id="kw-chips"></div>
+      </div>
+      <div class="star-section">
+        <div class="star-label">
+          <div class="star-badge" style="background:var(--navy)">S</div>
+          <div><span style="font-weight:700">Situation — 상황</span><span style="font-size:11px;color:var(--gray2);margin-left:6px">15초 (2~3문장)</span></div>
+        </div>
+        <textarea class="star-textarea" id="s-text" placeholder="언제, 어디서, 어떤 문제/상황이 있었는지 구체적으로 서술하세요."></textarea>
+        <div class="star-placeholder" id="s-hint"></div>
+      </div>
+      <div class="star-section">
+        <div class="star-label">
+          <div class="star-badge" style="background:var(--teal)">T</div>
+          <div><span style="font-weight:700">Task — 역할</span><span style="font-size:11px;color:var(--gray2);margin-left:6px">15초 (1~2문장)</span></div>
+        </div>
+        <textarea class="star-textarea" id="t-text" placeholder="그 상황에서 내가 맡은 임무 또는 책임이 무엇이었나요?"></textarea>
+        <div class="star-placeholder" id="t-hint"></div>
+      </div>
+      <div class="star-section">
+        <div class="star-label">
+          <div class="star-badge" style="background:var(--orange)">A</div>
+          <div><span style="font-weight:700">Action — 행동</span><span style="font-size:11px;color:var(--gray2);margin-left:6px">45초 (3~4단계, 가장 상세히)</span></div>
+        </div>
+        <textarea class="star-textarea" id="a-text" placeholder="내가 직접 한 행동을 ① ② ③ 단계로 구체적으로 서술하세요. (수치 포함)" style="min-height:90px"></textarea>
+        <div class="star-placeholder" id="a-hint"></div>
+      </div>
+      <div class="star-section">
+        <div class="star-label">
+          <div class="star-badge" style="background:var(--green)">R</div>
+          <div><span style="font-weight:700">Result — 결과</span><span style="font-size:11px;color:var(--gray2);margin-left:6px">25초 (수치화 + 직무 연결)</span></div>
+        </div>
+        <textarea class="star-textarea" id="r-text" placeholder="결과를 숫자로 표현하고, 이 경험이 지원 직무에 어떻게 기여하는지 마무리하세요."></textarea>
+        <div class="star-placeholder" id="r-hint"></div>
+      </div>
+      <button class="btn btn-orange btn-full" style="margin-top:6px" onclick="generateStar()">STAR 초안 완성하기 →</button>
+    </div>
+    <div class="star-output" id="star-output">
+      <div class="star-output-title">📝 STAR 자소서 초안 (총 답변 시간 약 1분 40초)</div>
+      <div id="star-text"></div>
+      <div class="btn-row">
+        <button class="pdf-btn pdf-orange" onclick="downloadPdf('star-output','STAR_자소서_초안')" style="margin-top:0;flex:1">📄 PDF 저장</button>
+        <button class="btn btn-green" onclick="sendToSheets('star')" style="flex:1">📊 구글 시트로 전송</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+  TAB 4 — 합격 로드맵
+══════════════════════════════════════ -->
+<div class="tab-panel" id="tab3">
+  <div class="card">
+    <div class="card-title">📅 나만의 6개월 합격 로드맵</div>
+    <div class="card-desc">목표 기관과 시험 월을 입력하면 D-day 역산 월별 준비 계획이 자동으로 생성됩니다.</div>
+    <div class="roadmap-form">
+      <div class="form-group">
+        <label>목표 기관 유형</label>
+        <select class="form-select" id="rm-type">
+          <option value="">선택하세요</option>
+          <option value="공기업">공기업 (KORAIL·한전·가스공사 등)</option>
+          <option value="준정부기관">준정부기관 (건보공단·장학재단 등)</option>
+          <option value="기타공공기관">기타공공기관 (연구원·문화기관 등)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>목표 직렬</label>
+        <select class="form-select" id="rm-track">
+          <option value="">선택하세요</option>
+          <option value="사무영업">사무영업</option>
+          <option value="열차승무">열차승무</option>
+          <option value="차량·기계">차량·기계</option>
+          <option value="전기·전자">전기·전자</option>
+          <option value="토목·건축">토목·건축</option>
+          <option value="IT·정보보안">IT·정보보안</option>
+          <option value="연구직">연구직</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>현재 준비 수준</label>
+        <select class="form-select" id="rm-level">
+          <option value="초급">초급 (NCS 아직 시작 전)</option>
+          <option value="중급">중급 (기출 1회 이상)</option>
+          <option value="고급">고급 (모의고사 병행 중)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>목표 시험 월</label>
+        <select class="form-select" id="rm-month">
+          <option value="3">2027년 3월 (상반기)</option>
+          <option value="6">2027년 6월</option>
+          <option value="9">2027년 9월 (하반기)</option>
+          <option value="12">2027년 12월</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:14px">
+      <label>목표 기관명 (직접 입력)</label>
+      <input class="form-input" id="rm-org" placeholder="예: 한국철도공사 (KORAIL), 국민건강보험공단">
+    </div>
+    <button class="btn btn-purple btn-full" style="background:var(--purple)" onclick="generateRoadmap()">6개월 로드맵 생성하기 →</button>
+  </div>
+
+  <div class="roadmap-result" id="roadmap-result">
+    <div class="card">
+      <div class="card-title" id="rm-main-title"></div>
+      <div style="margin-bottom:16px;font-size:12px;color:var(--gray2)" id="rm-subtitle"></div>
+      <div id="roadmap-timeline"></div>
+      <div class="tip">
+        <span class="tip-icon">💡</span>
+        <div class="tip-body">
+          <strong>KORAIL Plan B:</strong> 필기 탈락 시 체험형 인턴 지원 → 9개월 근무 → 다음 공채 필기 가점 <strong>2~3점</strong> 획득. 탈락도 전략이다.
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="pdf-btn pdf-purple" onclick="downloadPdf('roadmap-result','나의_6개월_합격로드맵')" style="margin-top:0;flex:1">📄 PDF 저장</button>
+        <button class="btn btn-green" onclick="sendToSheets('roadmap')" style="flex:1">📊 구글 시트로 전송</button>
+      </div>
+    </div>
+
+    <!-- 구글 시트 연동 설정 -->
+    <div class="sheets-section">
+      <div class="sheets-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+          <rect x="3" y="3" width="18" height="18" rx="2" fill="#34A853"/>
+          <path d="M8 8h8M8 12h8M8 16h5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        Google Sheets 자동 저장
+      </div>
+      <div class="sheets-desc">
+        모든 탭의 결과를 구글 시트로 자동 전송합니다.<br>
+        아래에 Google Apps Script 웹 앱 URL을 입력하세요. (설정 방법: 우측 상단 ❓ 참고)
+      </div>
+      <input class="sheets-input" id="sheets-url" placeholder="https://script.google.com/macros/s/..." value=""
+             oninput="localStorage.setItem('sheets_url', this.value.trim())">
+      <div class="sheets-status" id="sheets-status"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.main -->
+
+<!-- ══════════════════════════════════════
+  외부 라이브러리
+══════════════════════════════════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+'use strict';
+// ══════════════════════════════════════
+// 데이터 정의
+// ══════════════════════════════════════
+
+// 진단 질문 (10개)
+const QUESTIONS = [
+  { text:"수익 창출과 경쟁이 있는 시장 환경에서 일하는 게 맞는다.", keys:["biz"] },
+  { text:"국민 생활에 직접 영향을 주는 정책 집행 업무가 의미 있다.", keys:["policy"] },
+  { text:"연구·분석·콘텐츠 개발 같은 전문적 직무에 관심이 있다.", keys:["research"] },
+  { text:"조직 규모가 크고 체계적인 시스템 속에서 일하고 싶다.", keys:["large"] },
+  { text:"기술·엔지니어링·IT 관련 직무를 선호한다.", keys:["tech"] },
+  { text:"복지·상담·교육 등 사회 서비스 제공 역할이 보람 있다.", keys:["service"] },
+  { text:"지방 발령이나 이전 근무지도 감수할 수 있다.", keys:["mobility"] },
+  { text:"높은 연봉보다 고용 안정성과 워라밸이 우선이다.", keys:["stability"] },
+  { text:"자격증·전공 심화로 특정 직렬 전문성을 쌓고 싶다.", keys:["specialized"] },
+  { text:"공익적 가치와 사회적 기여가 커리어의 핵심 동기다.", keys:["public"] },
+];
+
+// 결과 유형
+const RESULTS = {
+  "공기업": {
+    eng:"Public Enterprise",
+    orgs:["한국철도공사 (KORAIL)", "한국전력공사 (KEPCO)", "한국가스공사 (KOGAS)", "인천국제공항공사", "한국도로공사"],
+    trait:"시장형 환경에서 경쟁력 있는 전문가로 성장하길 원하는 유형. 기술·엔지니어링·사업 기획에 강점.",
+    strategy:"ALIO에서 목표 기관 선정 → 직렬별 NCS + 직무수행능력 병행 준비 → 자격증 가산점 확보. 상반기 집중 지원.",
+    next:"다음 단계: ② NCS 역량 분석으로 필기 취약 영역을 파악하세요."
+  },
+  "준정부기관": {
+    eng:"Quasi-governmental Organization",
+    orgs:["국민건강보험공단", "한국장학재단", "한국산업인력공단", "근로복지공단", "한국고용정보원"],
+    trait:"정책 집행과 국민 서비스에 보람을 느끼는 유형. 사무·행정·상담 역량이 중요.",
+    strategy:"직무기술서 분석 → 사회보험·복지 관련 법령 기초 학습 → NCS 의사소통·문제해결 집중. 연 2회 공채 주목.",
+    next:"다음 단계: ③ STAR 자소서 키워드 추출기로 자소서를 준비하세요."
+  },
+  "기타공공기관": {
+    eng:"Other Public Institution",
+    orgs:["한국개발연구원 (KDI)", "한국교육개발원", "국립중앙박물관", "한국방송광고진흥공사", "강원랜드"],
+    trait:"특정 분야 전문성과 연구·문화·창의 역할을 선호하는 유형. 전공 연계도가 높음.",
+    strategy:"전공·관심 분야와 매칭되는 기관 집중 탐색 → 기관 고유 채용 일정 개별 확인 → 포트폴리오·논문 준비 병행.",
+    next:"다음 단계: ④ 합격 로드맵에서 기관별 채용 일정을 역산하세요."
+  }
+};
+
+// NCS 10개 영역
+const NCS_AREAS = [
+  { name:"의사소통능력", w:25, color:"#1B3A6B" },
+  { name:"수리능력",     w:25, color:"#2A9D8F" },
+  { name:"문제해결능력", w:15, color:"#E8722A" },
+  { name:"대인관계능력", w:10, color:"#6B46C1" },
+  { name:"조직이해능력", w:5,  color:"#1D6FA5" },
+  { name:"자원관리능력", w:5,  color:"#8B5E3C" },
+  { name:"정보능력",     w:5,  color:"#2D7A4F" },
+  { name:"기술능력",     w:4,  color:"#6B6B6B" },
+  { name:"자기개발능력", w:3,  color:"#7A4069" },
+  { name:"직업윤리",     w:3,  color:"#4A6B8A" },
+];
+
+// 직무별 키워드·STAR 힌트
+const JOBS = [
+  {
+    name:"사무영업", icon:"💼",
+    keywords:["의사소통능력", "문서작성", "정보수집·분석", "고객응대", "업무협조", "대인관계능력"],
+    hints:{
+      s:"서류 처리·민원 응대·행정 지원 중 발생한 구체적 상황",
+      t:"담당자로서 맡게 된 책임 또는 문제 해결 임무",
+      a:"① 문제 원인 파악 → ② 해결 방안 수립 → ③ 실행 및 조정 (수치 포함)",
+      r:"처리 건수, 민원 감소율, 업무 효율 개선 등 수치로 마무리"
+    }
+  },
+  {
+    name:"열차승무", icon:"🚄",
+    keywords:["안전관리능력", "고객서비스", "위기대처능력", "의사소통능력", "직업윤리", "팀워크"],
+    hints:{
+      s:"고객 응대·안전 상황·돌발 사태 중 발생한 구체적 장면",
+      t:"승무원으로서 즉각 판단해야 했던 책임과 역할",
+      a:"① 상황 파악 → ② 매뉴얼 기반 행동 → ③ 고객 안내 및 보고",
+      r:"고객 만족도·안전 유지·민원 해결 결과를 수치로 표현"
+    }
+  },
+  {
+    name:"IT·정보보안", icon:"💻",
+    keywords:["정보능력", "기술능력", "네트워크보안", "데이터분석", "문제해결능력", "프로젝트관리"],
+    hints:{
+      s:"시스템 장애·보안 이슈·개발 요구사항 중 발생한 상황",
+      t:"담당 개발자·보안 담당자로서 맡은 기술적 해결 임무",
+      a:"① 원인 분석 → ② 기술 솔루션 설계 → ③ 테스트·배포",
+      r:"오류율 감소, 응답 속도 개선, 보안 사고 예방 수치"
+    }
+  },
+  {
+    name:"차량·기계", icon:"🔧",
+    keywords:["기술능력", "안전관리", "설비점검", "도면판독", "자원관리능력", "문제해결능력"],
+    hints:{
+      s:"설비 고장·유지보수·점검 중 발생한 기술적 문제 상황",
+      t:"정비사·기술자로서 맡은 수리·점검 책임",
+      a:"① 결함 진단 → ② 부품 교체·수리 → ③ 안전 검증",
+      r:"수리 시간 단축, 고장 빈도 감소, 정비 비용 절감 수치"
+    }
+  },
+  {
+    name:"연구·분석", icon:"🔬",
+    keywords:["정보수집·분석", "통계처리능력", "보고서작성", "문제해결능력", "자기개발능력", "조직이해능력"],
+    hints:{
+      s:"연구 프로젝트·데이터 분석·보고서 작성 중 발생한 이슈",
+      t:"연구원·분석가로서 맡은 과제 또는 데이터 분석 목표",
+      a:"① 데이터 수집 → ② 방법론 적용·분석 → ③ 결과 해석·보고",
+      r:"분석 정확도, 보고서 채택률, 정책 반영 사례 등 수치"
+    }
+  },
+  {
+    name:"토목·건축", icon:"🏗️",
+    keywords:["기술능력", "도면판독", "안전관리", "CAD활용", "자원관리능력", "문제해결능력"],
+    hints:{
+      s:"공사 현장·설계·감리 중 발생한 기술적·안전 문제",
+      t:"설계사·감리자·현장 기사로서 맡은 해결 책임",
+      a:"① 현장 조사 → ② 설계 수정·공법 변경 → ③ 공정 관리",
+      r:"공기 단축, 비용 절감, 하자율 감소 수치로 마무리"
+    }
+  },
+];
+
+// 로드맵 템플릿
+const ROADMAP_TEMPLATES = {
+  "초급": [
+    { dday:"D-180", phase:"기초 구축", color:"#64748B",
+      tasks:["ALIO(alio.go.kr)에서 목표 기관 3개 선정", "NCS 기출문제 1회 타임어택 풀기 (패턴 파악)", "관련 자격증 취득 계획 수립", "NCS 교재 구매 후 1회독 시작"] },
+    { dday:"D-150", phase:"심화 학습", color:"#1D6FA5",
+      tasks:["의사소통·수리능력 집중 2회독", "직무기술서 다운로드 & 키워드 형광펜 표시", "자소서 소재 STAR 구조화 10개 이상 메모", "취약 영역 오답노트 시작"] },
+    { dday:"D-120", phase:"자소서 완성", color:"#2A9D8F",
+      tasks:["자소서 초안 작성 & 2차 수정 완료", "NCS 기출문제 3회독 (오답 집중 반복)", "어학 점수 마감일 체크 & 시험 등록", "모의고사 주 2회 타임어택 훈련 시작"] },
+    { dday:"D-90",  phase:"실전 모의고사", color:"#E8722A",
+      tasks:["주 5회 타임어택 실전 모의고사", "오답노트 집중 보완 (취약 유형 반복)", "기관 홈페이지·뉴스 최근 6개월 정독", "기관 채용 공고 오픈 알림 설정"] },
+    { dday:"D-60",  phase:"서류·필기 응시", color:"#DC2626",
+      tasks:["서류 제출 (마감 3일 전 완료 필수)", "필기 최종 점검 & 컨디션 관리", "필기 응시 (20초 이내 모르면 넘기기)", "결과 대기 기간 면접 예상 질문 정리"] },
+    { dday:"D-30",  phase:"면접 준비", color:"#6B46C1",
+      tasks:["STAR 답변 15개 이상 완성", "스마트폰 녹화 모의면접 5회 이상", "기관 연간보고서·최근 현안 숙지", "면접 복장·서류 준비 완료"] },
+  ],
+  "중급": [
+    { dday:"D-150", phase:"패턴 분석", color:"#64748B",
+      tasks:["기관별 기출 최소 3회독 & 출제 패턴 분석", "취약 영역 집중 교재 정독", "직무기술서 키워드 자소서 초안에 반영", "STAR 소재 20개 이상 구조화"] },
+    { dday:"D-120", phase:"자소서 완성", color:"#2A9D8F",
+      tasks:["자소서 3차 수정 완료", "NCS 직무수행능력 교재 1회독", "어학 점수 최종 확인 & 마감", "모의고사 주 3회 시작"] },
+    { dday:"D-90",  phase:"실전 강화", color:"#E8722A",
+      tasks:["주 5회 실전 모의고사 타임어택", "의사소통·수리 목표 점수 달성 확인", "면접 예상 질문 STAR 답변 10개 준비", "기관 현안 정기 모니터링"] },
+    { dday:"D-60",  phase:"서류·필기 응시", color:"#DC2626",
+      tasks:["서류 마감 3일 전 제출 완료", "컨디션·수면 관리 집중", "필기 응시 & 결과 대기", "면접 모의 연습 본격 시작"] },
+    { dday:"D-30",  phase:"면접 집중", color:"#6B46C1",
+      tasks:["STAR 답변 20개 + 녹화 점검", "토론·발표 면접 시뮬레이션", "기관장 인터뷰·연간보고서 완독", "최종 서류·신체검사 준비"] },
+  ],
+  "고급": [
+    { dday:"D-120", phase:"마무리 점검", color:"#2A9D8F",
+      tasks:["취약 유형 집중 반복 (오답노트 3회 복습)", "실전 모의고사 주 5회 유지", "자소서 최종 버전 완성", "직무기술서 키워드 100% 반영 확인"] },
+    { dday:"D-90",  phase:"서류 완성", color:"#E8722A",
+      tasks:["자소서 최종 교정 & 글자 수 90% 이상 확인", "경험·경력 기술서 작성 완료", "어학·자격증 원본 사본 준비", "기관 채용 일정 최종 확인"] },
+    { dday:"D-60",  phase:"필기 응시", color:"#DC2626",
+      tasks:["서류 마감 전 제출", "필기 최종 점검 (약점 영역 보완)", "필기 응시", "면접 STAR 답변 20개 + 토론 준비"] },
+    { dday:"D-30",  phase:"면접 완성", color:"#6B46C1",
+      tasks:["면접 녹화 10회 이상 자가 점검", "발표·토론 유형 시뮬레이션", "기관 최신 현안 완벽 숙지", "최종합격 후 서류·신체검사 준비"] },
+  ],
+};
+
+// ══════════════════════════════════════
+// TAB 전환
+// ══════════════════════════════════════
+function switchTab(idx) {
+  document.querySelectorAll('.tab-panel').forEach((p,i) => p.classList.toggle('active', i===idx));
+  document.querySelectorAll('.tab-btn').forEach((b,i) => b.classList.toggle('active', i===idx));
+  window.scrollTo(0,0);
+}
+
+// ══════════════════════════════════════
+// TAB 1 — 진단 로직
+// ══════════════════════════════════════
+const answers = new Array(10).fill(null);
+
+function initQuestions() {
+  const opts = ['매우 아니다','아니다','보통','그렇다','매우 그렇다'];
+  const list = document.getElementById('q-list');
+  list.innerHTML = QUESTIONS.map((q,i) => `
+    <div class="q-item" id="qi-${i}">
+      <div class="q-num">Q${i+1} / 10</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-options">
+        ${opts.map((o,j) => `<button class="q-opt" onclick="selectQ(${i},${j})" id="qo-${i}-${j}">${o}</button>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function selectQ(qi, vi) {
+  answers[qi] = vi;
+  document.querySelectorAll(`#qi-${qi} .q-opt`).forEach((b,j) => b.classList.toggle('sel', j===vi));
+  document.getElementById(`qi-${qi}`).classList.add('answered');
+  const done = answers.filter(a=>a!==null).length;
+  document.getElementById('q-progress').textContent = `${done} / 10 완료`;
+  document.getElementById('q-pct').textContent = `${done*10}%`;
+  document.getElementById('q-bar').style.width = `${done*10}%`;
+}
+
+function diagnose() {
+  const done = answers.filter(a=>a!==null).length;
+  if (done < 10) { alert(`${10-done}개 질문이 남아있습니다. 모두 답해주세요.`); return; }
+  // 이전 결과 초기화
+  document.getElementById('diag-result').classList.remove('show');
+
+  let biz=0, policy=0, research=0, large=0, tech=0, service=0, stability=0, specialized=0, pub=0;
+  const keyMap = ["biz","policy","research","large","tech","service","mobility","stability","specialized","public"];
+  answers.forEach((v,i) => {
+    const score = v; // 0=매우아니다 ~ 4=매우그렇다
+    const k = keyMap[i];
+    if(k==="biz")        biz        += score;
+    if(k==="policy")     policy     += score;
+    if(k==="research")   research   += score;
+    if(k==="large")      large      += score;
+    if(k==="tech")       tech       += score;
+    if(k==="service")    service    += score;
+    if(k==="stability")  stability  += score;
+    if(k==="specialized") specialized += score;
+    if(k==="public")     pub        += score;
+  });
+
+  let type;
+  if (tech >= 3 || biz >= 3 || large >= 3) type = "공기업";
+  else if (research >= 3 || specialized >= 3) type = "기타공공기관";
+  else type = "준정부기관";
+
+  const r = RESULTS[type];
+  const score = Math.min(95, 60 + Math.max(biz,policy,research)*8);
+
+  document.getElementById('res-type').textContent = type;
+  document.getElementById('res-eng').textContent = r.eng;
+  document.getElementById('res-bar').style.width = score + '%';
+  document.getElementById('res-orgs').innerHTML = r.orgs.map(o=>`<span class="diag-tag">${o}</span>`).join('');
+  document.getElementById('res-trait').textContent = r.trait;
+  document.getElementById('res-strategy').textContent = r.strategy;
+  document.getElementById('res-next').innerHTML = `💬 ${r.next}`;
+
+  const box = document.getElementById('diag-result');
+  box.classList.add('show');
+  box.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  // 구글 시트 전송용 데이터 저장
+  window._diagData = { type, score, trait: r.trait, strategy: r.strategy };
+}
+
+// ══════════════════════════════════════
+// TAB 2 — NCS 레이더
+// ══════════════════════════════════════
+function initNcsSliders() {
+  const container = document.getElementById('ncs-sliders');
+  container.innerHTML = NCS_AREAS.map((a,i) => `
+    <div class="ncs-row">
+      <div class="ncs-label">${a.name}<br><span style="font-size:10px;color:var(--gray2);font-weight:400">출제 비중 ${a.w}%</span></div>
+      <input type="range" class="ncs-slider" min="1" max="5" value="3" id="ncs-${i}" oninput="document.getElementById('nv-${i}').textContent=this.value">
+      <div class="ncs-val" id="nv-${i}">3</div>
+    </div>`).join('');
+}
+
+function resetNcs() {
+  NCS_AREAS.forEach((_,i) => {
+    document.getElementById(`ncs-${i}`).value = 3;
+    document.getElementById(`nv-${i}`).textContent = '3';
+  });
+  document.getElementById('radar-card').classList.remove('show');
+}
+
+function drawRadar() {
+  const vals = NCS_AREAS.map((_,i) => parseInt(document.getElementById(`ncs-${i}`).value));
+  const canvas = document.getElementById('radarCanvas');
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  const cx=170, cy=170, R=130, n=NCS_AREAS.length;
+  const angle = i => (Math.PI*2*i/n) - Math.PI/2;
+
+  // 배경 다각형
+  [1,2,3,4,5].forEach(lv => {
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const r = R*lv/5, a=angle(i);
+      i===0 ? ctx.moveTo(cx+r*Math.cos(a), cy+r*Math.sin(a))
+            : ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+    }
+    ctx.closePath();
+    ctx.strokeStyle = lv===3 ? '#CBD5E1' : '#E2E8F0';
+    ctx.lineWidth = lv===3 ? 1.5 : 1;
+    ctx.stroke();
+    if(lv===5){ctx.fillStyle='rgba(241,244,248,.5)';ctx.fill();}
+  });
+
+  // 축선
+  for(let i=0;i<n;i++){
+    const a=angle(i);
+    ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx+R*Math.cos(a), cy+R*Math.sin(a));
+    ctx.strokeStyle='#E2E8F0'; ctx.lineWidth=1; ctx.stroke();
+  }
+
+  // 데이터 다각형
+  ctx.beginPath();
+  vals.forEach((v,i)=>{
+    const r=R*v/5, a=angle(i);
+    i===0 ? ctx.moveTo(cx+r*Math.cos(a), cy+r*Math.sin(a))
+          : ctx.lineTo(cx+r*Math.cos(a), cy+r*Math.sin(a));
+  });
+  ctx.closePath();
+  ctx.fillStyle='rgba(27,58,107,.18)';
+  ctx.fill();
+  ctx.strokeStyle='#1B3A6B';
+  ctx.lineWidth=2.2;
+  ctx.stroke();
+
+  // 점
+  vals.forEach((v,i)=>{
+    const r=R*v/5, a=angle(i);
+    ctx.beginPath(); ctx.arc(cx+r*Math.cos(a), cy+r*Math.sin(a), 5, 0, Math.PI*2);
+    ctx.fillStyle='#1B3A6B'; ctx.fill();
+    ctx.strokeStyle='#fff'; ctx.lineWidth=1.5; ctx.stroke();
+  });
+
+  // 라벨
+  ctx.font='bold 10.5px "Noto Sans KR", sans-serif';
+  ctx.textAlign='center'; ctx.textBaseline='middle';
+  NCS_AREAS.forEach((_,i)=>{
+    const a=angle(i), rr=R+20;
+    const x=cx+rr*Math.cos(a), y=cy+rr*Math.sin(a);
+    ctx.fillStyle='#334155';
+    ctx.fillText(NCS_AREAS[i].name.replace('능력',''), x, y);
+  });
+
+  document.getElementById('radar-card').classList.add('show');
+  document.getElementById('radar-card').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  // 분석 텍스트
+  const weak = vals.map((v,i)=>({name:NCS_AREAS[i].name,v,w:NCS_AREAS[i].w}))
+    .filter(a=>a.v<=2).sort((a,b)=>b.w-a.w);
+  const strong = vals.map((v,i)=>({name:NCS_AREAS[i].name,v,w:NCS_AREAS[i].w}))
+    .filter(a=>a.v>=4).sort((a,b)=>b.w-a.w);
+  let html = '';
+  if(strong.length) html += `<div style="background:var(--green-l);border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:12.5px;color:#065F46"><strong>✅ 강점 영역:</strong> ${strong.map(a=>a.name).join(', ')}</div>`;
+  if(weak.length)   html += `<div style="background:var(--red-l);border-radius:8px;padding:10px 14px;font-size:12.5px;color:#991B1B"><strong>⚠️ 집중 보완 영역:</strong> ${weak.map(a=>a.name).join(', ')} — 출제 비중이 높은 영역을 우선 학습하세요.</div>`;
+  document.getElementById('ncs-analysis').innerHTML = html;
+
+  window._ncsData = { vals, weak: weak.map(a=>a.name), strong: strong.map(a=>a.name) };
+}
+
+// ══════════════════════════════════════
+// TAB 3 — STAR
+// ══════════════════════════════════════
+let currentJob = null;
+
+function initJobSelector() {
+  const grid = document.getElementById('job-grid');
+  grid.innerHTML = JOBS.map(j => `
+    <button class="job-btn" onclick="selectJob('${j.name}',this)">
+      ${j.icon} ${j.name}
+    </button>`).join('');
+}
+
+function selectJob(name, btn) {
+  currentJob = JOBS.find(j=>j.name===name);
+  document.querySelectorAll('.job-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+
+  const form = document.getElementById('star-form');
+  form.classList.add('show');
+
+  document.getElementById('s-text').value='';
+  document.getElementById('t-text').value='';
+  document.getElementById('a-text').value='';
+  document.getElementById('r-text').value='';
+  // 이전 결과 완전 초기화
+  const starOut = document.getElementById('star-output');
+  starOut.style.display='none';
+  document.getElementById('star-text').textContent='';
+  window._starData = null;
+
+  // 키워드 칩
+  document.getElementById('kw-chips').innerHTML =
+    currentJob.keywords.map(k=>`<span class="keyword-chip">${k}</span>`).join('');
+
+  // 힌트
+  document.getElementById('s-hint').textContent = `💡 예시 포인트: ${currentJob.hints.s}`;
+  document.getElementById('t-hint').textContent = `💡 예시 포인트: ${currentJob.hints.t}`;
+  document.getElementById('a-hint').textContent = `💡 예시 포인트: ${currentJob.hints.a}`;
+  document.getElementById('r-hint').textContent = `💡 예시 포인트: ${currentJob.hints.r}`;
+
+  form.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+function generateStar() {
+  const s = document.getElementById('s-text').value.trim();
+  const t = document.getElementById('t-text').value.trim();
+  const a = document.getElementById('a-text').value.trim();
+  const r = document.getElementById('r-text').value.trim();
+
+  if (!s||!t||!a||!r) { alert('S·T·A·R 모두 작성해주세요.'); return; }
+
+  const text = `[S — 상황]\n${s}\n\n[T — 역할]\n${t}\n\n[A — 행동]\n${a}\n\n[R — 결과]\n${r}\n\n→ 이 경험을 통해 ${currentJob.keywords.slice(0,2).join('·')} 역량을 갖추었으며, ${currentJob.name} 직무에서 즉시 기여하겠습니다.`;
+
+  document.getElementById('star-text').textContent = text;
+  document.getElementById('star-output').style.display = 'block';
+  document.getElementById('star-output').scrollIntoView({ behavior:'smooth', block:'start' });
+
+  window._starData = { job: currentJob.name, s, t, a, r, keywords: currentJob.keywords };
+}
+
+// ══════════════════════════════════════
+// TAB 4 — 로드맵
+// ══════════════════════════════════════
+function generateRoadmap() {
+  const type  = document.getElementById('rm-type').value;
+  const track = document.getElementById('rm-track').value;
+  const level = document.getElementById('rm-level').value;
+  const month = document.getElementById('rm-month').value;
+  const org   = document.getElementById('rm-org').value.trim();
+
+  if (!type||!track) { alert('기관 유형과 직렬을 선택해주세요.'); return; }
+
+  const template = ROADMAP_TEMPLATES[level];
+  const monthLabel = { '3':'2027년 3월','6':'2027년 6월','9':'2027년 9월','12':'2027년 12월' };
+
+  document.getElementById('rm-main-title').textContent =
+    `${org || type} ${track} 합격 로드맵`;
+  document.getElementById('rm-subtitle').textContent =
+    `목표: ${monthLabel[month]} 필기시험 · 준비 수준: ${level} · ${template.length}단계 계획`;
+
+  const tl = document.getElementById('roadmap-timeline');
+  tl.innerHTML = template.map((step, i) => `
+    <div class="timeline-item">
+      <div class="timeline-left">
+        <div class="timeline-dot" style="background:${step.color};">${i+1}</div>
+        <div class="timeline-dday">${step.dday}</div>
+        ${i < template.length-1 ? `<div class="timeline-connector"></div>` : ''}
+      </div>
+      <div class="timeline-content">
+        <span class="timeline-phase" style="background:${step.color}22;color:${step.color}">
+          ${step.phase}
+        </span>
+        <ul class="timeline-tasks" style="margin-top:8px">
+          ${step.tasks.map(t=>`<li class="timeline-task">${t}</li>`).join('')}
+        </ul>
+      </div>
+    </div>`).join('');
+
+  const result = document.getElementById('roadmap-result');
+  result.classList.add('show');
+  result.scrollIntoView({ behavior:'smooth', block:'start' });
+
+  window._roadmapData = { type, track, level, month:monthLabel[month], org: org||type, steps: template.length };
+}
+
+// ══════════════════════════════════════
+// PDF 다운로드
+// ══════════════════════════════════════
+async function downloadPdf(elementId, fileName) {
+  const el = document.getElementById(elementId);
+  if (!el) { alert('요소를 찾을 수 없습니다.'); return; }
+  // CSS class 기반 숨김도 정확하게 감지
+  const computed = window.getComputedStyle(el);
+  if (computed.display === 'none' || computed.visibility === 'hidden') {
+    alert('먼저 결과를 생성해주세요.'); return;
+  }
+
+  const overlay = document.getElementById('overlay');
+  const msg = document.getElementById('overlay-msg');
+  overlay.classList.add('show');
+  msg.textContent = '화면 캡처 중...';
+
+  const pdfBtns = el.querySelectorAll('.pdf-btn,.btn-green');
+  pdfBtns.forEach(b=>b.style.display='none');
+
+  try {
+    msg.textContent = '이미지 변환 중...';
+    const canvas = await html2canvas(el, {
+      scale:2, useCORS:true, backgroundColor:null, logging:false,
+      onclone: doc => doc.querySelectorAll('.pdf-btn,.btn-green').forEach(b=>b.remove())
+    });
+
+    msg.textContent = 'PDF 생성 중...';
+    const { jsPDF } = window.jspdf;
+    const PX = 2, PW=210, PH=297, M=12;
+    const CW = PW - M*2;
+    const iW = canvas.width, iH = canvas.height;
+    const scale = CW / (iW/PX);
+    const rendH = (iH/PX)*scale;
+    const pgH = PH - M*2 - 14;
+    const pages = Math.ceil(rendH/pgH);
+
+    const pdf = new jsPDF({ orientation:'portrait', unit:'mm', format:'a4' });
+    const today = new Date();
+    const ds = `${today.getFullYear()}.${String(today.getMonth()+1).padStart(2,'0')}.${String(today.getDate()).padStart(2,'0')}`;
+
+    for (let pg=0; pg<pages; pg++) {
+      if(pg>0) pdf.addPage();
+      pdf.setFillColor(27,58,107); pdf.rect(0,0,PW,8,'F');
+      pdf.setTextColor(255,255,255); pdf.setFontSize(8); pdf.setFont('helvetica','bold');
+      pdf.text('[진로선택과 취업준비] 14주차 공공기관 취업전략 실습', M, 5.5);
+      pdf.setFont('helvetica','normal'); pdf.text(ds, PW-M, 5.5, {align:'right'});
+
+      const srcY = pg * pgH / scale * PX;
+      const srcH = Math.min(pgH / scale * PX, iH - srcY);
+      const destH = srcH * scale;
+      const sliceCanvas = document.createElement('canvas');
+      sliceCanvas.width = iW;
+      sliceCanvas.height = Math.ceil(srcH);
+      // 9인수 형식: drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh)
+      sliceCanvas.getContext('2d').drawImage(canvas, 0, srcY, iW, srcH, 0, 0, iW, srcH);
+
+      pdf.addImage(sliceCanvas.toDataURL('image/png', 'PNG'), 'PNG', M, 10, CW, destH);
+
+      pdf.setFillColor(232,114,42); pdf.rect(0,PH-6,PW,6,'F');
+      pdf.setTextColor(255,255,255); pdf.setFontSize(7);
+      pdf.text(`한경대학교 · 진로선택과 취업준비 · 2026   ${pages>1?`${pg+1}/${pages}`:''}`, PW/2, PH-2, {align:'center'});
+    }
+
+    pdf.save(`${fileName}_${ds}.pdf`);
+  } catch(e) {
+    console.error(e);
+    alert('PDF 생성 중 오류가 발생했습니다.');
+  } finally {
+    pdfBtns.forEach(b=>b.style.display='');
+    overlay.classList.remove('show');
+  }
+}
+
+// ══════════════════════════════════════
+// 토스트 알림 (전체 탭 공통)
+// ══════════════════════════════════════
+function showToast(msg, type='ok') {
+  let t = document.getElementById('global-toast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'global-toast';
+    t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 22px;border-radius:10px;font-size:13px;font-weight:700;font-family:inherit;z-index:10000;transition:opacity .3s;box-shadow:0 4px 20px rgba(0,0,0,.25)';
+    document.body.appendChild(t);
+  }
+  const styles = {
+    ok:  { bg:'#059669', color:'#fff', prefix:'✅' },
+    err: { bg:'#DC2626', color:'#fff', prefix:'⚠️' },
+    loading: { bg:'#1B3A6B', color:'#fff', prefix:'⏳' },
+  };
+  const s = styles[type] || styles.ok;
+  t.style.background = s.bg;
+  t.style.color = s.color;
+  t.textContent = `${s.prefix}  ${msg}`;
+  t.style.opacity = '1';
+  t.style.display = 'block';
+  if (type !== 'loading') {
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => { t.style.opacity='0'; setTimeout(()=>t.style.display='none', 300); }, 3500);
+  }
+}
+
+// ══════════════════════════════════════
+// Google Sheets 전송
+// ══════════════════════════════════════
+async function sendToSheets(tab) {
+  // URL을 localStorage → sheets-url 인풋 순서로 통합 관리
+  let savedUrl = localStorage.getItem('sheets_url') || '';
+  const inputEl = document.getElementById('sheets-url');
+  // 인풋에 값이 있으면 그것을 우선 (사용자가 직접 입력한 경우)
+  if (inputEl && inputEl.value.trim()) savedUrl = inputEl.value.trim();
+
+  if (!savedUrl) {
+    const u = prompt('Google Apps Script 웹 앱 URL을 입력하세요.\n\n④ 합격 로드맵 탭 하단에서도 입력할 수 있습니다.');
+    if (!u || !u.trim()) return;
+    savedUrl = u.trim();
+  }
+
+  // 항상 localStorage + 인풋 양쪽에 동기화
+  localStorage.setItem('sheets_url', savedUrl);
+  if (inputEl) inputEl.value = savedUrl;
+
+  showToast('구글 시트로 전송 중...', 'loading');
+
+  const now = new Date().toLocaleString('ko-KR');
+  let payload = { tab, timestamp: now };
+
+  if (tab==='diag'    && window._diagData)     payload = {...payload, ...window._diagData};
+  if (tab==='ncs'     && window._ncsData)      payload = {...payload, vals: window._ncsData.vals.join(','), weak: window._ncsData.weak.join('|'), strong: window._ncsData.strong.join('|')};
+  if (tab==='star'    && window._starData)     payload = {...payload, ...window._starData, keywords: window._starData.keywords.join('|')};
+  if (tab==='roadmap' && window._roadmapData)  payload = {...payload, ...window._roadmapData};
+
+  // 데이터 없으면 안내
+  const dataMap = {diag:window._diagData, ncs:window._ncsData, star:window._starData, roadmap:window._roadmapData};
+  if (!dataMap[tab]) { showToast('먼저 결과를 생성한 후 전송하세요.', 'err'); return; }
+
+  try {
+    await fetch(savedUrl, {
+      method:'POST',
+      headers:{'Content-Type':'text/plain'},
+      body: JSON.stringify(payload),
+      mode:'no-cors'
+    });
+    showToast('구글 시트에 전송 완료! 시트를 새로고침해서 확인하세요.', 'ok');
+    // 패널 내 status div도 업데이트 (tab4 열려있을 때)
+    const status = document.getElementById('sheets-status');
+    if (status) { status.className='sheets-status ok'; status.textContent='✅ 전송 완료! 시트를 새로고침해서 확인하세요.'; }
+  } catch(e) {
+    showToast('전송 실패. URL이 올바른지 확인하세요.', 'err');
+    console.error(e);
+  }
+}
+
+// ══════════════════════════════════════
+// 초기화
+// ══════════════════════════════════════
+initQuestions();
+initNcsSliders();
+initJobSelector();
+
+// 저장된 URL 복원
+const savedUrl = localStorage.getItem('sheets_url');
+if(savedUrl){
+  const el = document.getElementById('sheets-url');
+  if(el) el.value = savedUrl;
+}
+</script>
+</body>
+</html>
